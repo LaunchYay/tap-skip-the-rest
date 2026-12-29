@@ -1,0 +1,32 @@
+name: tap-skip-the-rest
+namespace: tap_skip_the_rest
+label: Skip The Rest
+variant: launchyay
+pip_url: tap-skip-the-rest
+repo: https://github.com/LaunchYay/tap-skip-the-rest
+capabilities:
+- about
+- catalog
+- discover
+- schema-flattening
+- state
+- stream-maps
+- structured-logging
+settings:
+- name: software
+  kind: array
+  label: Software
+  description: "The tools your team uses and for how many people: a list of objects with `tool` (its name, or the address of its site) and `people`."
+- name: pay
+  kind: options
+  label: Pay
+  description: "`year`: whatever costs least over a year, paid at once. `month`: only what can be stopped any month. Left out: the price by the month."
+  options:
+  - {label: Month, value: month}
+  - {label: Year, value: year}
+- name: start_date
+  kind: date_iso8601
+  label: Start Date
+  description: "From which day on changes are read. Left out: the last 30 days."
+settings_group_validation:
+- - software
